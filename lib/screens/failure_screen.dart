@@ -80,201 +80,207 @@ class _FailureScreenState extends State<FailureScreen>
               ],
             ),
           ),
-          child: Column(
-            children: [
-              const Spacer(flex: 1),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                const SizedBox(height: 16),
 
-              // Logo at top
-              Image.asset(
-                'assets/images/asdr_logo.png',
-                width: 60,
-                height: 60,
-              ),
-              
-              const SizedBox(height: 16),
-              
-              // Error Animation
-              AnimatedBuilder(
-                animation: _shakeAnimation,
-                builder: (context, child) {
-                  return Transform.translate(
-                    offset: Offset(
-                      _shakeAnimation.value *
-                          ((_shakeController.value * 10).toInt() % 2 == 0
-                              ? 1
-                              : -1),
-                      0,
+                // Logo at top
+                Image.asset(
+                  'assets/images/asdr_logo.png',
+                  width: 60,
+                  height: 60,
+                ),
+
+                const SizedBox(height: 16),
+
+                // Error Animation
+                AnimatedBuilder(
+                  animation: _shakeAnimation,
+                  builder: (context, child) {
+                    return Transform.translate(
+                      offset: Offset(
+                        _shakeAnimation.value *
+                            ((_shakeController.value * 10).toInt() % 2 == 0
+                                ? 1
+                                : -1),
+                        0,
+                      ),
+                      child: child,
+                    );
+                  },
+                  child: Container(
+                    width: 120,
+                    height: 120,
+                    decoration: BoxDecoration(
+                      color: AppTheme.errorColor,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.errorColor.withValues(alpha: 0.4),
+                          blurRadius: 40,
+                          spreadRadius: 10,
+                        ),
+                      ],
                     ),
-                    child: child,
-                  );
-                },
-                child: Container(
-                  width: 160,
-                  height: 160,
-                  decoration: BoxDecoration(
+                    child: Icon(
+                      Icons.error_outline,
+                      size: 80,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+
+                // Error Message
+                const Text(
+                  'Verification Failed',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
                     color: AppTheme.errorColor,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppTheme.errorColor.withValues(alpha: 0.4),
-                        blurRadius: 40,
-                        spreadRadius: 10,
-                      ),
-                    ],
-                  ),
-                  child: Icon(
-                    Icons.error_outline,
-                    size: 100,
-                    color: Colors.white,
                   ),
                 ),
-              ),
 
-              const SizedBox(height: 32),
-
-              // Error Message
-              const Text(
-                'Verification Failed',
-                style: TextStyle(
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.errorColor,
-                ),
-              ),
-
-              const SizedBox(height: 8),
-              Text(
-                message,
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: AppTheme.textSecondary,
-                ),
-              ),
-
-              const Spacer(flex: 1),
-
-              // Employee Info Card
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 48),
-                child: Container(
-                  padding: const EdgeInsets.all(32),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: AppTheme.mediumShadow,
+                const SizedBox(height: 8),
+                Text(
+                  message,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: AppTheme.textSecondary,
                   ),
-                  child: Column(
-                    children: [
-                      // Icon
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: AppTheme.errorColor.withValues(alpha: 0.1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(icon, size: 48, color: AppTheme.errorColor),
-                      ),
+                ),
 
-                      const SizedBox(height: 20),
+                const SizedBox(height: 24),
 
-                      // Employee Details
-                      Text(
-                        _employee.name,
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.textPrimary,
-                        ),
-                      ),
-
-                      const SizedBox(height: 4),
-
-                      Text(
-                        'ID: ${_employee.employeeId}',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          color: AppTheme.textSecondary,
-                        ),
-                      ),
-
-                      const SizedBox(height: 4),
-
-                      Text(
-                        _employee.designation,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: AppTheme.accentColor,
-                        ),
-                      ),
-
-                      const SizedBox(height: 24),
-
-                      // Error Details
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppTheme.errorColor.withValues(alpha: 0.05),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: AppTheme.errorColor.withValues(alpha: 0.2),
+                // Employee Info Card
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32),
+                  child: Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: AppTheme.mediumShadow,
+                    ),
+                    child: Column(
+                      children: [
+                        // Icon
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: AppTheme.errorColor.withValues(alpha: 0.1),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            icon,
+                            size: 40,
+                            color: AppTheme.errorColor,
                           ),
                         ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.info_outline,
-                              color: AppTheme.errorColor,
-                              size: 24,
+
+                        const SizedBox(height: 16),
+
+                        // Employee Details
+                        Text(
+                          _employee.name,
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.textPrimary,
+                          ),
+                        ),
+
+                        const SizedBox(height: 4),
+
+                        Text(
+                          'ID: ${_employee.employeeId}',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: AppTheme.textSecondary,
+                          ),
+                        ),
+
+                        const SizedBox(height: 4),
+
+                        Text(
+                          _employee.designation,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppTheme.accentColor,
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // Error Details
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppTheme.errorColor.withValues(alpha: 0.05),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: AppTheme.errorColor.withValues(alpha: 0.2),
                             ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                'Please try again or contact administrator',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: AppTheme.errorColor,
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.info_outline,
+                                color: AppTheme.errorColor,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'Please try again or contact administrator',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: AppTheme.errorColor,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
 
-                      const SizedBox(height: 24),
+                        const SizedBox(height: 16),
 
-                      // Retry Button
-                      PrimaryButton(
-                        text: 'Retry',
-                        icon: Icons.refresh,
-                        gradient: AppTheme.errorGradient,
-                        onPressed: _retry,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const Spacer(flex: 1),
-
-              // Footer
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.of(
-                      context,
-                    ).pushReplacementNamed(AppConstants.mainAttendanceScreen);
-                  },
-                  child: const Text(
-                    'Return to Home',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: AppTheme.textSecondary,
+                        // Retry Button
+                        PrimaryButton(
+                          text: 'Retry',
+                          icon: Icons.refresh,
+                          gradient: AppTheme.errorGradient,
+                          onPressed: _retry,
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ),
-            ],
+
+                const SizedBox(height: 24),
+
+                // Footer
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: TextButton(
+                    onPressed: () {
+                      Navigator.of(
+                        context,
+                      ).pushReplacementNamed(AppConstants.mainAttendanceScreen);
+                    },
+                    child: const Text(
+                      'Return to Home',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

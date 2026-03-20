@@ -80,15 +80,13 @@ class _DeviceStatusScreenState extends State<DeviceStatusScreen>
         centerTitle: true,
       ),
       body: SafeArea(
-        child: Container(
-          width: double.infinity,
-          height: double.infinity,
-          padding: const EdgeInsets.all(32),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
           child: Column(
             children: [
               // Status Header
               Container(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   gradient: AppTheme.primaryGradient,
                   borderRadius: BorderRadius.circular(20),
@@ -102,21 +100,21 @@ class _DeviceStatusScreenState extends State<DeviceStatusScreen>
                         return Transform.scale(
                           scale: _pulseAnimation.value,
                           child: Container(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.2),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
                               Icons.devices,
-                              size: 48,
+                              size: 36,
                               color: Colors.white,
                             ),
                           ),
                         );
                       },
                     ),
-                    const SizedBox(width: 20),
+                    const SizedBox(width: 16),
                     const Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +122,7 @@ class _DeviceStatusScreenState extends State<DeviceStatusScreen>
                           Text(
                             'System Status',
                             style: TextStyle(
-                              fontSize: 24,
+                              fontSize: 20,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
                             ),
@@ -144,82 +142,80 @@ class _DeviceStatusScreenState extends State<DeviceStatusScreen>
                 ),
               ),
 
-              const SizedBox(height: 32),
+              const SizedBox(height: 24),
 
               // Device Status List
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: AppTheme.softShadow,
-                  ),
-                  child: Column(
-                    children: [
-                      // Camera Status
-                      _DeviceStatusCard(
-                        icon: Icons.camera_alt,
-                        name: 'Camera',
-                        status: 'Connected',
-                        isConnected: _cameraConnected,
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: AppTheme.softShadow,
+                ),
+                child: Column(
+                  children: [
+                    // Camera Status
+                    _DeviceStatusCard(
+                      icon: Icons.camera_alt,
+                      name: 'Camera',
+                      status: 'Connected',
+                      isConnected: _cameraConnected,
+                    ),
+
+                    const SizedBox(height: 16),
+                    const Divider(),
+                    const SizedBox(height: 16),
+
+                    // Fingerprint Scanner Status
+                    _DeviceStatusCard(
+                      icon: Icons.fingerprint,
+                      name: 'Fingerprint Scanner',
+                      status: 'Connected',
+                      isConnected: _fingerprintConnected,
+                    ),
+
+                    const SizedBox(height: 16),
+                    const Divider(),
+                    const SizedBox(height: 16),
+
+                    // Server Status
+                    _DeviceStatusCard(
+                      icon: Icons.cloud,
+                      name: 'Server',
+                      status: 'Connected',
+                      isConnected: _serverConnected,
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Additional Info
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppTheme.backgroundColor,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-
-                      const SizedBox(height: 16),
-                      const Divider(),
-                      const SizedBox(height: 16),
-
-                      // Fingerprint Scanner Status
-                      _DeviceStatusCard(
-                        icon: Icons.fingerprint,
-                        name: 'Fingerprint Scanner',
-                        status: 'Connected',
-                        isConnected: _fingerprintConnected,
-                      ),
-
-                      const SizedBox(height: 16),
-                      const Divider(),
-                      const SizedBox(height: 16),
-
-                      // Server Status
-                      _DeviceStatusCard(
-                        icon: Icons.cloud,
-                        name: 'Server',
-                        status: 'Connected',
-                        isConnected: _serverConnected,
-                      ),
-
-                      const Spacer(),
-
-                      // Additional Info
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppTheme.backgroundColor,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Row(
-                          children: [
-                            Icon(
-                              Icons.info_outline,
-                              color: AppTheme.textSecondary,
-                              size: 20,
-                            ),
-                            SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                'Device ID: TAB-001 | Version: 1.0.0',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: AppTheme.textSecondary,
-                                ),
+                      child: const Row(
+                        children: [
+                          Icon(
+                            Icons.info_outline,
+                            color: AppTheme.textSecondary,
+                            size: 20,
+                          ),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Device ID: TAB-001 | Version: 1.0.0',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppTheme.textSecondary,
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
 
@@ -232,6 +228,7 @@ class _DeviceStatusScreenState extends State<DeviceStatusScreen>
                 isLoading: _isSyncing,
                 onPressed: _isSyncing ? null : _syncData,
               ),
+              const SizedBox(height: 16),
             ],
           ),
         ),

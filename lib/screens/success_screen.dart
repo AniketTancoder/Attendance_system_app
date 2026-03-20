@@ -108,208 +108,223 @@ class _SuccessScreenState extends State<SuccessScreen>
               ],
             ),
           ),
-          child: Column(
-            children: [
-              const Spacer(flex: 1),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                const SizedBox(height: 16),
 
-              // Logo at top
-              Image.asset('assets/images/asdr_logo.png', width: 60, height: 60),
+                // Logo at top
+                Image.asset(
+                  'assets/images/asdr_logo.png',
+                  width: 60,
+                  height: 60,
+                ),
 
-              const SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-              // Success Animation
-              AnimatedBuilder(
-                animation: _checkmarkAnimation,
-                builder: (context, child) {
-                  return Transform.scale(
-                    scale: _checkmarkAnimation.value,
+                // Success Animation
+                AnimatedBuilder(
+                  animation: _checkmarkAnimation,
+                  builder: (context, child) {
+                    return Transform.scale(
+                      scale: _checkmarkAnimation.value,
+                      child: Container(
+                        width: 120,
+                        height: 120,
+                        decoration: BoxDecoration(
+                          color: AppTheme.successColor,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppTheme.successColor.withValues(
+                                alpha: 0.4,
+                              ),
+                              blurRadius: 40,
+                              spreadRadius: 10,
+                            ),
+                          ],
+                        ),
+                        child: const Icon(
+                          Icons.check,
+                          size: 80,
+                          color: Colors.white,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 24),
+
+                // Success Message
+                const Text(
+                  'Attendance Recorded',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.successColor,
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+                Text(
+                  _attendanceResult?.isCheckIn == true
+                      ? 'Check-In Successful'
+                      : _attendanceResult?.isCheckIn == false
+                      ? 'Check-Out Successful'
+                      : 'Recording...',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: AppTheme.textSecondary,
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+
+                // Employee Info Card
+                SlideTransition(
+                  position: _slideAnimation,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Container(
-                      width: 160,
-                      height: 160,
+                      padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: AppTheme.successColor,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppTheme.successColor.withValues(alpha: 0.4),
-                            blurRadius: 40,
-                            spreadRadius: 10,
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(24),
+                        boxShadow: AppTheme.mediumShadow,
+                      ),
+                      child: Column(
+                        children: [
+                          // Employee Photo
+                          CircleAvatar(
+                            radius: 40,
+                            backgroundColor: AppTheme.successColor,
+                            child: Text(
+                              widget.employee.name
+                                  .substring(0, 1)
+                                  .toUpperCase(),
+                              style: const TextStyle(
+                                fontSize: 32,
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          // Employee Name
+                          Text(
+                            widget.employee.name,
+                            style: const TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.textPrimary,
+                            ),
+                          ),
+
+                          const SizedBox(height: 4),
+
+                          // Employee ID
+                          Text(
+                            'ID: ${widget.employee.employeeId}',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: AppTheme.textSecondary,
+                            ),
+                          ),
+
+                          const SizedBox(height: 4),
+
+                          // Designation
+                          Text(
+                            widget.employee.designation,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: AppTheme.accentColor,
+                            ),
+                          ),
+
+                          const SizedBox(height: 16),
+                          const Divider(),
+                          const SizedBox(height: 16),
+
+                          // Current Time
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                Icons.access_time,
+                                color: AppTheme.textSecondary,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 8),
+                              AnimatedClock(showDate: false, fontSize: 24),
+                            ],
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          // Status Badge
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.successColor.withValues(
+                                alpha: 0.1,
+                              ),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(
+                                    color: AppTheme.successColor,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  _attendanceResult?.isCheckIn == true
+                                      ? 'Checked In'
+                                      : _attendanceResult?.isCheckIn == false
+                                      ? 'Checked Out'
+                                      : 'Recording...',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppTheme.successColor,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
-                      child: const Icon(
-                        Icons.check,
-                        size: 100,
-                        color: Colors.white,
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 32),
-
-              // Success Message
-              const Text(
-                'Attendance Recorded',
-                style: TextStyle(
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.successColor,
-                ),
-              ),
-
-              const SizedBox(height: 8),
-              Text(
-                _attendanceResult?.isCheckIn == true
-                    ? 'Check-In Successful'
-                    : _attendanceResult?.isCheckIn == false
-                    ? 'Check-Out Successful'
-                    : 'Recording...',
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: AppTheme.textSecondary,
-                ),
-              ),
-
-              const Spacer(flex: 1),
-
-              // Employee Info Card
-              SlideTransition(
-                position: _slideAnimation,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 48),
-                  child: Container(
-                    padding: const EdgeInsets.all(32),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: AppTheme.mediumShadow,
-                    ),
-                    child: Column(
-                      children: [
-                        // Employee Photo
-                        CircleAvatar(
-                          radius: 50,
-                          backgroundColor: AppTheme.successColor,
-                          child: Text(
-                            widget.employee.name.substring(0, 1).toUpperCase(),
-                            style: const TextStyle(
-                              fontSize: 40,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 20),
-
-                        // Employee Name
-                        Text(
-                          widget.employee.name,
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.textPrimary,
-                          ),
-                        ),
-
-                        const SizedBox(height: 4),
-
-                        // Employee ID
-                        Text(
-                          'ID: ${widget.employee.employeeId}',
-                          style: const TextStyle(
-                            fontSize: 18,
-                            color: AppTheme.textSecondary,
-                          ),
-                        ),
-
-                        const SizedBox(height: 4),
-
-                        // Designation
-                        Text(
-                          widget.employee.designation,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: AppTheme.accentColor,
-                          ),
-                        ),
-
-                        const SizedBox(height: 24),
-                        const Divider(),
-                        const SizedBox(height: 24),
-
-                        // Current Time
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(
-                              Icons.access_time,
-                              color: AppTheme.textSecondary,
-                              size: 24,
-                            ),
-                            const SizedBox(width: 8),
-                            AnimatedClock(showDate: false, fontSize: 28),
-                          ],
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Status Badge
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppTheme.successColor.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 10,
-                                height: 10,
-                                decoration: const BoxDecoration(
-                                  color: AppTheme.successColor,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                _attendanceResult?.isCheckIn == true
-                                    ? 'Checked In'
-                                    : _attendanceResult?.isCheckIn == false
-                                    ? 'Checked Out'
-                                    : 'Recording...',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppTheme.successColor,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 ),
-              ),
 
-              const Spacer(flex: 1),
+                const SizedBox(height: 24),
 
-              // Auto redirect message
-              const Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  'Redirecting to main screen...',
-                  style: TextStyle(color: AppTheme.textSecondary, fontSize: 14),
+                // Auto redirect message
+                const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Text(
+                    'Redirecting to main screen...',
+                    style: TextStyle(
+                      color: AppTheme.textSecondary,
+                      fontSize: 14,
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

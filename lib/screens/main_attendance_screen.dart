@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:lucide_icons/lucide_icons.dart'; // ✅ Lucide Icons import
 import '../theme/app_theme.dart';
 import '../services/local_storage_service.dart';
 import '../models/employee.dart';
@@ -38,7 +39,6 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
   }
 
   void _navigateToFaceScan() {
-    // Create dummy employee for UI testing
     final dummyEmployee = Employee(
       employeeId: 'TEST001',
       name: 'Test User',
@@ -50,7 +50,6 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
   }
 
   void _navigateToFingerprintScan() {
-    // Create dummy employee for UI testing
     final dummyEmployee = Employee(
       employeeId: 'TEST001',
       name: 'Test User',
@@ -66,7 +65,6 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
   }
 
   void _navigateToSuccess() {
-    // Create dummy employee for UI testing
     final dummyEmployee = Employee(
       employeeId: 'TEST001',
       name: 'Test User',
@@ -78,7 +76,6 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
   }
 
   void _navigateToFailure() {
-    // Create dummy args for UI testing
     final args = {
       'employeeId': 'TEST001',
       'errorMessage': 'Verification Failed',
@@ -107,7 +104,6 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
       fingerprintStatus = VerificationStatus.locked;
     });
 
-    // Check if employee exists
     await Future.delayed(const Duration(milliseconds: 300));
 
     final employee = LocalStorageService.instance.getEmployee(employeeId);
@@ -245,7 +241,7 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              Icons.check_circle,
+                              LucideIcons.checkCircle2, // ✅ Updated
                               color: AppTheme.successColor,
                             ),
                             SizedBox(width: 8),
@@ -264,7 +260,7 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
                       // Register Button
                       OutlinedButton.icon(
                         onPressed: _navigateToRegistration,
-                        icon: const Icon(Icons.person_add),
+                        icon: const Icon(LucideIcons.userPlus), // ✅ Updated
                         label: const Text('Register'),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
@@ -520,7 +516,7 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
                             children: [
                               VerificationBox(
                                 title: 'Face Verification',
-                                icon: Icons.face,
+                                icon: LucideIcons.scanFace, // ✅ Updated
                                 status: faceStatus,
                                 enabled:
                                     _foundEmployee != null &&
@@ -545,7 +541,7 @@ class _MainAttendanceScreenState extends State<MainAttendanceScreen> {
                             children: [
                               VerificationBox(
                                 title: 'Fingerprint Verification',
-                                icon: Icons.fingerprint,
+                                icon: LucideIcons.fingerprint, // ✅ Updated
                                 status: fingerprintStatus,
                                 enabled:
                                     faceStatus == VerificationStatus.success &&
@@ -656,13 +652,13 @@ class _VerificationBoxState extends State<VerificationBox>
   IconData _getDisplayIcon() {
     switch (widget.status) {
       case VerificationStatus.success:
-        return Icons.check_circle;
+        return LucideIcons.checkCircle; // ✅ Updated
       case VerificationStatus.failed:
-        return Icons.error;
+        return LucideIcons.xCircle;    // ✅ Updated
       case VerificationStatus.scanning:
         return widget.icon;
       case VerificationStatus.locked:
-        return Icons.front_hand;
+        return widget.icon;
       case VerificationStatus.idle:
         return widget.icon;
     }
@@ -715,7 +711,9 @@ class _VerificationBoxState extends State<VerificationBox>
         return Transform.scale(
           scale: value,
           child: Icon(
-            widget.title.contains('Face') ? Icons.face : Icons.fingerprint,
+            widget.title.contains('Face')
+                ? LucideIcons.scanFace    // ✅ Updated
+                : LucideIcons.fingerprint, // ✅ Updated
             size: 55,
             color: Colors.blue,
           ),
