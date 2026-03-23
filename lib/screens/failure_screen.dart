@@ -28,7 +28,9 @@ class _FailureScreenState extends State<FailureScreen>
 
     // Get arguments
     _failureType = widget.args['type'] as String? ?? 'face';
-    _employee = widget.args['employee'] as Employee;
+    _employee =
+        widget.args['employee'] as Employee? ??
+        Employee(employeeId: 'N/A', name: 'Unknown', designation: 'N/A');
 
     // Shake animation
     _shakeController = AnimationController(
@@ -85,51 +87,51 @@ class _FailureScreenState extends State<FailureScreen>
               children: [
                 const SizedBox(height: 16),
 
-                // Logo at top
-                Image.asset(
-                  'assets/images/asdr_logo.png',
-                  width: 60,
-                  height: 60,
-                ),
-
-                const SizedBox(height: 16),
-
-                // Error Animation
-                AnimatedBuilder(
-                  animation: _shakeAnimation,
-                  builder: (context, child) {
-                    return Transform.translate(
-                      offset: Offset(
-                        _shakeAnimation.value *
-                            ((_shakeController.value * 10).toInt() % 2 == 0
-                                ? 1
-                                : -1),
-                        0,
+              // Logo at top
+              Image.asset(
+                'assets/images/asdr_logo.png',
+                width: 60,
+                height: 60,
+              ),
+              
+              const SizedBox(height: 16),
+              
+              // Error Animation
+              AnimatedBuilder(
+                animation: _shakeAnimation,
+                builder: (context, child) {
+                  return Transform.translate(
+                    offset: Offset(
+                      _shakeAnimation.value *
+                          ((_shakeController.value * 10).toInt() % 2 == 0
+                              ? 1
+                              : -1),
+                      0,
+                    ),
+                    child: child,
+                  );
+                },
+                child: Container(
+                  width: 160,
+                  height: 160,
+                  decoration: BoxDecoration(
+                    color: AppTheme.errorColor,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppTheme.errorColor.withValues(alpha: 0.4),
+                        blurRadius: 40,
+                        spreadRadius: 10,
                       ),
-                      child: child,
-                    );
-                  },
-                  child: Container(
-                    width: 120,
-                    height: 120,
-                    decoration: BoxDecoration(
-                      color: AppTheme.errorColor,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppTheme.errorColor.withValues(alpha: 0.4),
-                          blurRadius: 40,
-                          spreadRadius: 10,
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      Icons.error_outline,
-                      size: 80,
-                      color: Colors.white,
-                    ),
+                    ],
+                  ),
+                  child: Icon(
+                    Icons.error_outline,
+                    size: 100,
+                    color: Colors.white,
                   ),
                 ),
+              ),
 
                 const SizedBox(height: 24),
 
@@ -204,13 +206,13 @@ class _FailureScreenState extends State<FailureScreen>
 
                         const SizedBox(height: 4),
 
-                        Text(
-                          _employee.designation,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppTheme.accentColor,
-                          ),
+                      Text(
+                        _employee.designation,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: AppTheme.accentColor,
                         ),
+                      ),
 
                         const SizedBox(height: 16),
 

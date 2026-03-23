@@ -114,10 +114,11 @@ class _SuccessScreenState extends State<SuccessScreen>
                 const SizedBox(height: 16),
 
                 // Logo at top
-                Image.asset(
-                  'assets/images/asdr_logo.png',
-                  width: 60,
-                  height: 60,
+                Center(
+                  child: Image.asset(
+                    'assets/images/asdr_logo.png',
+                    width: 150,
+                  ),
                 ),
 
                 const SizedBox(height: 16),
@@ -129,8 +130,8 @@ class _SuccessScreenState extends State<SuccessScreen>
                     return Transform.scale(
                       scale: _checkmarkAnimation.value,
                       child: Container(
-                        width: 120,
-                        height: 120,
+                        width: 140,
+                        height: 140,
                         decoration: BoxDecoration(
                           color: AppTheme.successColor,
                           shape: BoxShape.circle,
@@ -217,7 +218,7 @@ class _SuccessScreenState extends State<SuccessScreen>
                           Text(
                             widget.employee.name,
                             style: const TextStyle(
-                              fontSize: 24,
+                              fontSize: 22,
                               fontWeight: FontWeight.bold,
                               color: AppTheme.textPrimary,
                             ),
@@ -229,7 +230,7 @@ class _SuccessScreenState extends State<SuccessScreen>
                           Text(
                             'ID: ${widget.employee.employeeId}',
                             style: const TextStyle(
-                              fontSize: 16,
+                              fontSize: 14,
                               color: AppTheme.textSecondary,
                             ),
                           ),
@@ -259,7 +260,7 @@ class _SuccessScreenState extends State<SuccessScreen>
                                 size: 20,
                               ),
                               const SizedBox(width: 8),
-                              AnimatedClock(showDate: false, fontSize: 24),
+                              AnimatedClock(showDate: false, fontSize: 22),
                             ],
                           ),
 
@@ -288,7 +289,7 @@ class _SuccessScreenState extends State<SuccessScreen>
                                     shape: BoxShape.circle,
                                   ),
                                 ),
-                                const SizedBox(width: 8),
+                                const SizedBox(width: 6),
                                 Text(
                                   _attendanceResult?.isCheckIn == true
                                       ? 'Checked In'
@@ -319,7 +320,7 @@ class _SuccessScreenState extends State<SuccessScreen>
                     'Redirecting to main screen...',
                     style: TextStyle(
                       color: AppTheme.textSecondary,
-                      fontSize: 14,
+                      fontSize: 12,
                     ),
                   ),
                 ),
